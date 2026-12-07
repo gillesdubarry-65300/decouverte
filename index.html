@@ -9,7 +9,12 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
+
 *{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+}
 
 body{
   margin:0;
@@ -32,20 +37,44 @@ header{
   flex-wrap:wrap;
 }
 
-h1{margin:0;font-size:36px}
-nav a{color:inherit;margin:8px}
+h1{
+  margin:0;
+  font-size:36px;
+}
+
+nav a{
+  color:inherit;
+  margin:8px;
+}
 
 .hero{
+  min-height:300px;
   padding:65px 12px;
   text-align:center;
   border-radius:24px;
-  background:linear-gradient(145deg,#174d39,#68936c);
+  background-color:#174d39;
+  background-image:
+    linear-gradient(rgba(0,0,0,.30),rgba(0,0,0,.40)),
+    url('arbres.webp');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
   color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
 }
 
 .hero h2{
   font-size:clamp(30px,5vw,54px);
   margin:0;
+  text-shadow:0 2px 6px #0008;
+}
+
+.hero p{
+  font-size:19px;
+  text-shadow:0 2px 5px #000;
 }
 
 button,.cta{
@@ -68,7 +97,7 @@ button,.cta{
 
 .cards{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  grid-template-columns:repeat(5,minmax(0,1fr));
   gap:15px;
   margin:24px 0;
 }
@@ -76,9 +105,14 @@ button,.cta{
 .cards button{
   color:#173b29;
   text-align:left;
-  padding:25px;
+  padding:20px;
   min-height:145px;
   background:#dceac9;
+  transition:transform .2s;
+}
+
+.cards button:hover{
+  transform:translateY(-4px);
 }
 
 .cards button:nth-child(2){
@@ -89,15 +123,23 @@ button,.cta{
   background:#c6e8f1;
 }
 
+.cards button:nth-child(4){
+  background:#c9dfbd;
+}
+
+.cards button:nth-child(5){
+  background:#e2d9ed;
+}
+
 .cards strong{
   display:block;
-  font-size:24px;
+  font-size:23px;
   margin-bottom:10px;
 }
 
 #map{
   width:100%;
-  height:430px;
+  height:500px;
   border-radius:18px;
   background:#e4eadb;
 }
@@ -123,6 +165,57 @@ button,.cta{
 
 footer{
   font-size:14px;
+  text-align:center;
+}
+
+@media(max-width:1100px){
+  .cards{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+
+@media(max-width:650px){
+
+  h1{
+    font-size:28px;
+  }
+
+  .hero{
+    min-height:260px;
+    padding:35px 15px;
+  }
+
+  .hero p{
+    font-size:16px;
+  }
+
+  .cards{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+
+  .cards button{
+    padding:15px;
+    min-height:120px;
+    font-size:14px;
+  }
+
+  .cards strong{
+    font-size:19px;
+  }
+
+  .cards button:last-child{
+    grid-column:1/-1;
+  }
+
+  #map{
+    height:400px;
+  }
+
+  #filters button{
+    padding:10px 14px;
+    font-size:14px;
+  }
 }
 
 </style>
@@ -131,19 +224,28 @@ footer{
 <body>
 
 <header>
+
   <h1>⛰ Découverte</h1>
+
   <nav>
     <a href="#accueil">Accueil</a>
     <a href="#carte">Carte</a>
   </nav>
+
 </header>
 
 <main id="accueil">
 
 <section class="hero">
+
   <h2>Explorez le territoire, autrement.</h2>
+
   <p>Autour de Lannemezan, chaque chemin a une histoire.</p>
-  <a class="cta" href="#carte">Partir à l’aventure →</a>
+
+  <a class="cta" href="#carte">
+    Partir à l’aventure →
+  </a>
+
 </section>
 
 <section class="cards">
@@ -163,20 +265,36 @@ footer{
     Lacs, rivières et détente.
   </button>
 
+  <button onclick="choose('Nature')">
+    <strong>🌳 Nature</strong>
+    Forêts, faune et flore.
+  </button>
+
+  <button onclick="choose('Points de vue')">
+    <strong>⛰️ Points de vue</strong>
+    Panoramas et paysages remarquables.
+  </button>
+
 </section>
 
 <section id="carte">
+
   <h2>Carte des découvertes</h2>
+
   <p>Prototype : repères fictifs de démonstration.</p>
+
   <div id="filters"></div>
+
   <div id="map"></div>
+
   <div id="places"></div>
+
 </section>
 
 </main>
 
 <footer>
-Découverte · Prototype V1 · © OpenStreetMap contributors
+Découverte · Prototype V2 · © OpenStreetMap contributors
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -184,32 +302,64 @@ Découverte · Prototype V1 · © OpenStreetMap contributors
 <script>
 
 const data=[
+
   {
     name:'Exemple de balade',
     cat:'Balades',
     lat:43.13,
     lon:0.39
   },
+
   {
     name:'Exemple de patrimoine',
     cat:'Patrimoine',
     lat:43.12,
     lon:0.38
   },
+
   {
     name:'Exemple au bord de l’eau',
     cat:'Au bord de l’eau',
     lat:43.11,
     lon:0.40
+  },
+
+  {
+    name:'Exemple de site naturel',
+    cat:'Nature',
+    lat:43.14,
+    lon:0.41
+  },
+
+  {
+    name:'Exemple de point de vue',
+    cat:'Points de vue',
+    lat:43.10,
+    lon:0.37
   }
+
 ];
 
 const cats=[
+
   'Tous',
   'Balades',
   'Patrimoine',
-  'Au bord de l’eau'
+  'Au bord de l’eau',
+  'Nature',
+  'Points de vue'
+
 ];
+
+const colors={
+
+  'Balades':'#639b39',
+  'Patrimoine':'#bc822b',
+  'Au bord de l’eau':'#268ec2',
+  'Nature':'#236d42',
+  'Points de vue':'#8963ac'
+
+};
 
 let map,layer;
 
@@ -238,29 +388,55 @@ function render(cat){
 
   document.getElementById('filters').replaceChildren(
     ...cats.map(c=>{
+
       let b=document.createElement('button');
+
       b.textContent=c;
-      b.setAttribute('aria-pressed',String(c===cat));
+
+      b.setAttribute(
+        'aria-pressed',
+        String(c===cat)
+      );
+
       b.onclick=()=>render(c);
+
       return b;
+
     })
   );
 
   if(layer)layer.clearLayers();
 
   let list=document.getElementById('places');
+
   list.replaceChildren();
 
   data.filter(d=>cat==='Tous'||d.cat===cat)
   .forEach(d=>{
 
+    let marker;
+
     if(layer){
-      L.marker([d.lat,d.lon])
+
+      marker=L.circleMarker(
+        [d.lat,d.lon],
+        {
+          radius:10,
+          color:'#ffffff',
+          weight:3,
+          fillColor:colors[d.cat],
+          fillOpacity:1
+        }
+      )
       .addTo(layer)
       .bindPopup(d.name+' — repère fictif');
+
     }
 
     let a=document.createElement('article');
+
+    a.style.borderLeft=
+      '6px solid '+colors[d.cat];
 
     a.innerHTML=
       '<strong>'+d.name+'</strong>'+
@@ -271,14 +447,22 @@ function render(cat){
     b.textContent='Voir sur la carte';
 
     b.onclick=()=>{
+
       if(map){
+
         map.setView([d.lat,d.lon],15);
+
+        if(marker)marker.openPopup();
+
         document.getElementById('map')
         .scrollIntoView({behavior:'smooth'});
+
       }
+
     };
 
     a.append(b);
+
     list.append(a);
 
   });
@@ -286,13 +470,17 @@ function render(cat){
 }
 
 function choose(c){
+
   render(c);
+
   document.getElementById('carte')
   .scrollIntoView({behavior:'smooth'});
+
 }
 
 render('Tous');
 
 </script>
+
 </body>
 </html>
