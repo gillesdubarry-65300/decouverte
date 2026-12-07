@@ -1,1 +1,270 @@
-Découverte
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Découverte</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#faf6ed;
+  color:#163b29;
+  font:17px system-ui
+}
+header,main,footer{
+  max-width:1100px;
+  margin:auto;
+  padding:22px
+}
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap
+}
+h1{margin:0;font-size:36px}
+nav a{color:inherit;margin:8px}
+.hero{
+  padding:65px 25px;
+  text-align:center;
+  border-radius:24px;
+  background:linear-gradient(145deg,#174d39,#68936c);
+  color:white
+}
+.hero h2{
+  font-size:clamp(30px,5vw,54px);
+  margin:0
+}
+button,.cta{
+  border:0;
+  border-radius:14px;
+  padding:15px 22px;
+  background:#195d38;
+  color:white;
+  font:inherit;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block
+}
+.hero .cta{background:#fff;color:#195d38}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  margin:24px 0
+}
+.cards button{
+  color:#173b29;
+  text-align:left;
+  padding:25px;
+  min-height:145px;
+  background:#dceac9
+}
+.cards button:nth-child(2){background:#f4e2bd}
+.cards button:nth-child(3){background:#c6e8f1}
+.cards strong{
+  display:block;
+  font-size:24px;
+  margin-bottom:10px
+}
+#map{
+  height:430px;
+  border-radius:18px;
+  background:#e4eadb
+}
+#filters{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:12px 0
+}
+#filters button[aria-pressed=false]{
+  background:#e2e8db;
+  color:#173b29
+}
+#places article{
+  background:white;
+  padding:15px;
+  border-radius:12px;
+  margin:10px 0
+}
+small{display:block}
+footer{font-size:14px}
+a:focus,button:focus{outline:3px solid #d39b35}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⛰ Découverte</h1>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#carte">Carte</a>
+  </nav>
+</header>
+
+<main id="accueil">
+
+<section class="hero">
+  <h2>Explorez le territoire, autrement.</h2>
+  <p>Autour de Lannemezan, chaque chemin a une histoire.</p>
+  <a class="cta" href="#carte">Partir à l’aventure →</a>
+</section>
+
+<section class="cards">
+
+  <button onclick="choose('Balades')">
+    <strong>🥾 Balades</strong>
+    Des parcours nature à explorer.
+  </button>
+
+  <button onclick="choose('Patrimoine')">
+    <strong>🏰 Patrimoine</strong>
+    Lieux, histoires et curiosités.
+  </button>
+
+  <button onclick="choose('Au bord de l’eau')">
+    <strong>💧 Au bord de l’eau</strong>
+    Lacs, rivières et détente.
+  </button>
+
+</section>
+
+<section id="carte">
+  <h2>Carte des découvertes</h2>
+  <p>Prototype : les repères ci-dessous sont fictifs et servent uniquement à tester les fonctions.</p>
+  <div id="filters"></div>
+  <div id="map">Chargement de la carte…</div>
+  <div id="places"></div>
+</section>
+
+</main>
+
+<footer>
+Découverte · Prototype V1 · Carte © OpenStreetMap contributors
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+const data=[
+  {
+    name:'Exemple de balade',
+    cat:'Balades',
+    lat:43.13,
+    lon:0.39
+  },
+  {
+    name:'Exemple de patrimoine',
+    cat:'Patrimoine',
+    lat:43.12,
+    lon:0.38
+  },
+  {
+    name:'Exemple au bord de l’eau',
+    cat:'Au bord de l’eau',
+    lat:43.11,
+    lon:0.40
+  }
+];
+
+const cats=[
+  'Tous',
+  'Balades',
+  'Patrimoine',
+  'Au bord de l’eau'
+];
+
+let map,layer;
+
+if(window.L){
+
+  map=L.map('map').setView([43.12,0.39],12);
+
+  L.tileLayer(
+    'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+      attribution:'© OpenStreetMap contributors',
+      maxZoom:19
+    }
+  ).addTo(map);
+
+  layer=L.layerGroup().addTo(map);
+
+}else{
+
+  document.getElementById('map').textContent=
+  'Carte indisponible : connexion Internet nécessaire.';
+
+}
+
+function render(cat){
+
+  document.getElementById('filters').replaceChildren(
+    ...cats.map(c=>{
+      let b=document.createElement('button');
+      b.textContent=c;
+      b.setAttribute('aria-pressed',String(c===cat));
+      b.onclick=()=>render(c);
+      return b;
+    })
+  );
+
+  if(layer)layer.clearLayers();
+
+  let list=document.getElementById('places');
+  list.replaceChildren();
+
+  data.filter(d=>cat==='Tous'||d.cat===cat)
+  .forEach(d=>{
+
+    if(layer){
+      L.marker([d.lat,d.lon])
+      .addTo(layer)
+      .bindPopup(d.name+' — repère fictif');
+    }
+
+    let a=document.createElement('article');
+
+    a.innerHTML=
+      '<strong>'+d.name+'</strong>'+
+      '<p>'+d.cat+' · Démonstration uniquement</p>';
+
+    let b=document.createElement('button');
+
+    b.textContent='Voir sur la carte';
+
+    b.onclick=()=>{
+      if(map){
+        map.setView([d.lat,d.lon],15);
+        document.getElementById('map')
+        .scrollIntoView({behavior:'smooth'});
+      }
+    };
+
+    a.append(b);
+    list.append(a);
+
+  });
+
+}
+
+function choose(c){
+  render(c);
+  document.getElementById('carte')
+  .scrollIntoView({behavior:'smooth'});
+}
+
+render('Tous');
+
+</script>
+</body>
+</html>
