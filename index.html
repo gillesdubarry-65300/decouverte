@@ -1,8 +1,9 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Découverte</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -13,19 +14,18 @@ body{
   margin:0;
   background:#faf6ed;
   color:#163b29;
-  font:17px system-ui
+  font:17px system-ui;
 }
 header,main,footer{
   max-width:1100px;
   margin:auto;
-  padding:22px
+  padding:22px;
 }
 header{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap
+  flex-wrap:wrap;
 }
 h1{margin:0;font-size:36px}
 nav a{color:inherit;margin:8px}
@@ -34,11 +34,11 @@ nav a{color:inherit;margin:8px}
   text-align:center;
   border-radius:24px;
   background:linear-gradient(145deg,#174d39,#68936c);
-  color:white
+  color:white;
 }
 .hero h2{
   font-size:clamp(30px,5vw,54px);
-  margin:0
+  margin:0;
 }
 button,.cta{
   border:0;
@@ -50,53 +50,51 @@ button,.cta{
   font-weight:bold;
   cursor:pointer;
   text-decoration:none;
-  display:inline-block
+  display:inline-block;
 }
-.hero .cta{background:#fff;color:#195d38}
+.hero .cta{background:white;color:#195d38}
 .cards{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:15px;
-  margin:24px 0
+  margin:24px 0;
 }
 .cards button{
   color:#173b29;
   text-align:left;
   padding:25px;
   min-height:145px;
-  background:#dceac9
+  background:#dceac9;
 }
 .cards button:nth-child(2){background:#f4e2bd}
 .cards button:nth-child(3){background:#c6e8f1}
 .cards strong{
   display:block;
   font-size:24px;
-  margin-bottom:10px
+  margin-bottom:10px;
 }
 #map{
   height:430px;
   border-radius:18px;
-  background:#e4eadb
+  background:#e4eadb;
 }
 #filters{
   display:flex;
   gap:8px;
   flex-wrap:wrap;
-  margin:12px 0
+  margin:12px 0;
 }
 #filters button[aria-pressed=false]{
   background:#e2e8db;
-  color:#173b29
+  color:#173b29;
 }
 #places article{
   background:white;
   padding:15px;
   border-radius:12px;
-  margin:10px 0
+  margin:10px 0;
 }
-small{display:block}
 footer{font-size:14px}
-a:focus,button:focus{outline:3px solid #d39b35}
 </style>
 </head>
 
@@ -139,16 +137,16 @@ a:focus,button:focus{outline:3px solid #d39b35}
 
 <section id="carte">
   <h2>Carte des découvertes</h2>
-  <p>Prototype : les repères ci-dessous sont fictifs et servent uniquement à tester les fonctions.</p>
+  <p>Prototype : repères fictifs de démonstration.</p>
   <div id="filters"></div>
-  <div id="map">Chargement de la carte…</div>
+  <div id="map"></div>
   <div id="places"></div>
 </section>
 
 </main>
 
 <footer>
-Découverte · Prototype V1 · Carte © OpenStreetMap contributors
+Découverte · Prototype V1 · © OpenStreetMap contributors
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
