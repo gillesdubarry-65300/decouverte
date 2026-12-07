@@ -10,25 +10,31 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   background:#faf6ed;
   color:#163b29;
   font:17px system-ui;
 }
+
 header,main,footer{
+  width:100%;
   max-width:100%;
-  margin:auto;
-  padding:22px;
+  margin:0;
+  padding:10px;
 }
+
 header{
   display:flex;
   align-items:center;
   justify-content:space-between;
   flex-wrap:wrap;
 }
+
 h1{margin:0;font-size:36px}
 nav a{color:inherit;margin:8px}
+
 .hero{
   padding:65px 12px;
   text-align:center;
@@ -36,10 +42,12 @@ nav a{color:inherit;margin:8px}
   background:linear-gradient(145deg,#174d39,#68936c);
   color:white;
 }
+
 .hero h2{
   font-size:clamp(30px,5vw,54px);
   margin:0;
 }
+
 button,.cta{
   border:0;
   border-radius:14px;
@@ -52,13 +60,19 @@ button,.cta{
   text-decoration:none;
   display:inline-block;
 }
-.hero .cta{background:white;color:#195d38}
+
+.hero .cta{
+  background:white;
+  color:#195d38;
+}
+
 .cards{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:15px;
   margin:24px 0;
 }
+
 .cards button{
   color:#173b29;
   text-align:left;
@@ -66,35 +80,51 @@ button,.cta{
   min-height:145px;
   background:#dceac9;
 }
-.cards button:nth-child(2){background:#f4e2bd}
-.cards button:nth-child(3){background:#c6e8f1}
+
+.cards button:nth-child(2){
+  background:#f4e2bd;
+}
+
+.cards button:nth-child(3){
+  background:#c6e8f1;
+}
+
 .cards strong{
   display:block;
   font-size:24px;
   margin-bottom:10px;
 }
+
 #map{
+  width:100%;
   height:430px;
   border-radius:18px;
   background:#e4eadb;
 }
+
 #filters{
   display:flex;
   gap:8px;
   flex-wrap:wrap;
   margin:12px 0;
 }
+
 #filters button[aria-pressed=false]{
   background:#e2e8db;
   color:#173b29;
 }
+
 #places article{
   background:white;
   padding:15px;
   border-radius:12px;
   margin:10px 0;
 }
-footer{font-size:14px}
+
+footer{
+  font-size:14px;
+}
+
 </style>
 </head>
 
